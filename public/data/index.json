@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-11-29",
+      "issueNumber": 230,
+      "mainHeadline": "‘Claude가 일을 방해한다’는 주장 확산에 Anthropic \"사보타주 훈련은 없다\" 반박",
+      "headlines": [
+        "Simon Willison \"이미지 모델보다 코드로 그린 AI 일러스트가 더 쓸모 있다\"",
+        "AI가 메모리를 빨아들이자 스마트폰 출하량 2년 연속 감소 전망",
+        "Sakana AI, 자체 파운데이션 모델 Sawara 개발 착수"
+      ]
+    },
+    {
       "date": "2026-11-27",
       "issueNumber": 229,
       "mainHeadline": "OpenAI, GPT-6가 전용 생물학 모델 없이 단백질을 설계했다고 밝혔다",
