@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-02",
+      "issueNumber": 233,
+      "mainHeadline": "아마존, 오픈 웨이트 에이전트 모델 Ergo 공개…미국 오픈 모델 코딩 벤치마크 1위",
+      "headlines": [
+        "OpenAI·AWS, 보안용 Cyber 모델을 Bedrock에…공동 현장 엔지니어링도 시작",
+        "Cloudflare, Anthropic 격자 논문에도 양자내성암호는 안전하다",
+        "아마존 Trainium3SR 공개…SRAM 칩으로 디코딩 가속"
+      ]
+    },
+    {
       "date": "2026-12-01",
       "issueNumber": 232,
       "mainHeadline": "Anthropic, 차기 모델 학습 6주 미루고 AI '자기개선'에 속도 제한",
