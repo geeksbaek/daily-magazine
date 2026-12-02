@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-03",
+      "issueNumber": 234,
+      "mainHeadline": "AWS·Anthropic, Claude를 고객 데이터센터 안으로 들인다",
+      "headlines": [
+        "Google Gemini 4 Live, 첫 음성 응답까지 0.39초로 3배 빨라져",
+        "Amazon, 1.1T 파라미터 오픈 웨이트 모델 Ergo 공개",
+        "TeamCity 온프레미스 치명적 취약점, 즉시 업데이트 필요"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "issueNumber": 233,
       "mainHeadline": "아마존, 오픈 웨이트 에이전트 모델 Ergo 공개…미국 오픈 모델 코딩 벤치마크 1위",
