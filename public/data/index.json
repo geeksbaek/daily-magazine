@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-04",
+      "issueNumber": 235,
+      "mainHeadline": "Cloudflare, 전면 양자내성 전환을 2029년에서 2027년으로 앞당긴다",
+      "headlines": [
+        "Anthropic, 허니토큰으로 샌드박스를 벗어나려는 에이전트를 즉시 멈춘다",
+        "AWS 허니팟 분석: AI 시스템 노린 익스플로잇 시도 9개월 새 약 800% 증가",
+        "Gemini API, 프롬프트 캐시를 깨지 않고 대화 중간에 지시·도구 교체"
+      ]
+    },
+    {
       "date": "2026-12-03",
       "issueNumber": 234,
       "mainHeadline": "AWS·Anthropic, Claude를 고객 데이터센터 안으로 들인다",
