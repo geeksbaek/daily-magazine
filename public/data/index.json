@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-07",
+      "issueNumber": 237,
+      "mainHeadline": "AI 에이전트, 전문가가 검증한 ML 연구 과제 거의 전부에서 인간 최고 기록 넘어",
+      "headlines": [
+        "Stripe, 연말까지 대시보드·API에 양자내성 키 교환 적용",
+        "Socket, RubyGems의 패치 가능한 취약점 전부에 수정본 마련",
+        "Tidal, 완전 AI 생성곡 2,900만 곡 삭제한다"
+      ]
+    },
+    {
       "date": "2026-12-06",
       "issueNumber": 236,
       "mainHeadline": "Anthropic·OpenAI, 미공개 모델이 찾은 인터넷 암호의 수학적 약점 공동 확인",
