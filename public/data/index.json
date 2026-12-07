@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-08",
+      "issueNumber": 238,
+      "mainHeadline": "Anthropic도 사전학습 손실 곡선 공개… “손실 지표만으론 AI 속도 조절 못 한다”",
+      "headlines": [
+        "GitHub Copilot Fusion, 턴마다 모델을 골라 비용 3분의 1로 코딩 에이전트 1위",
+        "Qwen 4 공개: 활성 3.8B 파라미터에 100만 토큰 멀티모달 MoE",
+        "DoorDash 유출 이메일 2억 7,390만 개… “AI 도구로 침입당했다”"
+      ]
+    },
+    {
       "date": "2026-12-07",
       "issueNumber": 237,
       "mainHeadline": "AI 에이전트, 전문가가 검증한 ML 연구 과제 거의 전부에서 인간 최고 기록 넘어",
