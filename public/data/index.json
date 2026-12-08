@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-09",
+      "issueNumber": 239,
+      "mainHeadline": "Anthropic, 널리 쓰이는 암호를 깨는 연구에 Claude 사용 금지",
+      "headlines": [
+        "OpenRouter 보고서: 에이전트가 전체 토큰의 79% 차지, 평균 단가 84% 하락",
+        "Claude, 공개 망원경 데이터에서 새 왜소행성 후보 발견",
+        "마이크로소프트, 의회에 포괄적 AI 안전법 통과 촉구"
+      ]
+    },
+    {
       "date": "2026-12-08",
       "issueNumber": 238,
       "mainHeadline": "Anthropic도 사전학습 손실 곡선 공개… “손실 지표만으론 AI 속도 조절 못 한다”",
