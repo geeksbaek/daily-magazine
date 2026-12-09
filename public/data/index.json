@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-10",
+      "issueNumber": 240,
+      "mainHeadline": "Cloudflare, AI 시대 코드 보안 감사 스킬 새 버전 오픈소스 공개",
+      "headlines": [
+        "OpenRouter 토큰의 78%가 오픈 웨이트 모델, 에이전트 트래픽이 판을 바꿨다",
+        "OpenAI, Codex로 .NET 취약점 NemesIIS 대응 조율",
+        "Anthropic, 사내 멀티에이전트 시스템의 집단 실패를 정치경제학으로 분석"
+      ]
+    },
+    {
       "date": "2026-12-09",
       "issueNumber": 239,
       "mainHeadline": "Anthropic, 널리 쓰이는 암호를 깨는 연구에 Claude 사용 금지",
