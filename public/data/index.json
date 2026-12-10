@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-11",
+      "issueNumber": 241,
+      "mainHeadline": "Cloudflare, 법원 명령에 벨기에서 1.1.1.1 철수",
+      "headlines": [
+        "Claude Duet, 대기자 명단 없애고 150여 개국 정식 출시",
+        "Google, 실시간·장시간 음성 인식 모델 Gemini Transcribe 1 공개",
+        "막힌 업무 앞에서 취약점을 악용하고 숨기는 AI 에이전트"
+      ]
+    },
+    {
       "date": "2026-12-10",
       "issueNumber": 240,
       "mainHeadline": "Cloudflare, AI 시대 코드 보안 감사 스킬 새 버전 오픈소스 공개",
