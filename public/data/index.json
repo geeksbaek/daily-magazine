@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-12",
+      "issueNumber": 242,
+      "mainHeadline": "OpenAI GPT-6.3 Astra 공개, 영상·음성까지 직접 이해하는 새 플래그십",
+      "headlines": [
+        "Anthropic 연구진, AI 역량 가속의 초입에 들어섰을 수 있다고 분석",
+        "GitHub 5월 침해 사고 최종 보고: 악성 VS Code 확장이 내부 저장소 4,300개 유출로",
+        "GitLab, 모든 이슈에 AI 에이전트용 숨은 지시문 삽입 논란"
+      ]
+    },
+    {
       "date": "2026-12-11",
       "issueNumber": 241,
       "mainHeadline": "Cloudflare, 법원 명령에 벨기에서 1.1.1.1 철수",
