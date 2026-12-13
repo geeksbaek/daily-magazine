@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-14",
+      "issueNumber": 244,
+      "mainHeadline": "OpenAI GPT-6.3 Astra 공개, 경쟁 모델 10분의 1 비용으로 터미널 벤치마크 선두",
+      "headlines": [
+        "Anthropic, Claude 사용자 49만 명 조사… 가장 큰 요구는 ‘더 안전한 AI’",
+        "Meta·Nvidia, PyTorch 최적화로 Muse Spark 학습 최대 4배 가속",
+        "카카오, 온디바이스 옴니모달 모델 Kanana-2-o-1.3b 공개"
+      ]
+    },
+    {
       "date": "2026-12-13",
       "issueNumber": 243,
       "mainHeadline": "OpenAI, GPT-6.3 Astra 공개… 비용은 낮추고 24시간 '퍼시스턴트 모드' 도입",
