@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-15",
+      "issueNumber": 245,
+      "mainHeadline": "OpenAI 'Skydive' 공개, ChatGPT가 맥 화면을 실시간으로 보며 말로 조작한다",
+      "headlines": [
+        "구글, 하나의 대화로 일을 맡기는 새 Gemini 에이전트 출시… 한국 포함 4개국 우선",
+        "애플 27.3 업데이트, Siri AI가 여러 앱에 걸친 복잡한 작업 처리",
+        "마이크로소프트 연구진, 가중치 0.04%만 고쳐도 AI 거절이 사라진다는 실험 공개"
+      ]
+    },
+    {
       "date": "2026-12-14",
       "issueNumber": 244,
       "mainHeadline": "OpenAI GPT-6.3 Astra 공개, 경쟁 모델 10분의 1 비용으로 터미널 벤치마크 선두",
