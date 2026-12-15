@@ -11,6 +11,7 @@ draft.json schema:
   "highlights": [{"id", "title", "excerpt", "body"}],
   "sections": {
     "ai_ml" | "dev_tools" | "big_tech": [{"id", "title", "excerpt", "body"}],
+    "openai" | "anthropic" | "google_deepmind": [{"id", "title", "excerpt", "body"}],  # lab sections
     "quick_bites": [{"id", "title", "excerpt"}],
     "twitter_pulse": [{"id", "content", "context", "thread"?: [str], "quotedContent"?: str}],
     "reddit_pulse": [{"id", "title", "summary"}],
@@ -27,9 +28,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lib import DATA_DIR, load_json, log, run_dir, save_json  # noqa: E402
+from lib import DATA_DIR, LAB_SECTIONS, load_json, log, run_dir, save_json  # noqa: E402
 
-ARTICLE_SECTIONS = ("ai_ml", "dev_tools", "big_tech", "quick_bites")
+ARTICLE_SECTIONS = ("ai_ml", "dev_tools", "big_tech", "quick_bites") + LAB_SECTIONS
 ALLOWED_ARTICLE_FIELDS = {"id", "title", "excerpt", "body"}
 ALLOWED_TWEET_FIELDS = {"id", "content", "context", "thread", "quotedContent"}
 ALLOWED_REDDIT_FIELDS = {"id", "title", "summary"}
@@ -106,6 +107,8 @@ def main() -> int:
             if c.get("contentSource") not in ("jina", "direct", "feed"):
                 errors.append(f"{where}: body not allowed — candidate has no full text (contentSource={c.get('contentSource')})")
             out["body"] = item["body"].strip()
+        if c.get("lab"):
+            out["lab"] = c["lab"]
         if c.get("lateArrival"):
             out["firstSeenAt"] = c["firstSeenAt"]
         if c.get("hnUrl"):
@@ -124,7 +127,8 @@ def main() -> int:
             "headlines": [h.strip() for h in draft.get("cover", {}).get("headlines", [])],
         },
         "highlights": [],
-        "sections": {"ai_ml": [], "dev_tools": [], "big_tech": [], "twitter_pulse": [], "threads_pulse": [],
+        "sections": {"ai_ml": [], "dev_tools": [], "big_tech": [], **{lab: [] for lab in LAB_SECTIONS},
+                     "twitter_pulse": [], "threads_pulse": [],
                      "reddit_pulse": [], "quick_bites": []},
     }
     for i, item in enumerate(draft.get("highlights", [])):

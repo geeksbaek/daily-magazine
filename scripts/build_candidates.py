@@ -15,8 +15,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lib import (as_of, dedupe_key, jaccard, similar_titles, load_config, load_history, load_json, log, parse_iso,  # noqa: E402
-                 run_date, run_dir, save_json, short_id, title_tokens)
+from lib import (LAB_SECTIONS, as_of, classify_lab, dedupe_key, jaccard, similar_titles, load_config,  # noqa: E402
+                 load_history, load_json, log, parse_iso, run_date, run_dir, save_json, short_id, title_tokens)
 
 CATEGORIES = ("ai_ml", "dev_tools", "big_tech", "quick_bites")
 
@@ -175,7 +175,8 @@ def main() -> int:
     for a in sorted(articles, key=lambda a: (a["category"], a["tier"], -parse_iso(a["publishedAt"]).timestamp(), a["url"])):
         out_articles.append({
             "id": a["id"], "title": a["title"], "url": a["url"], "source": a["source"], "publisher": a["publisher"],
-            "category": a["category"], "tier": a["tier"], "publishedAt": a["publishedAt"],
+            "category": a["category"], "lab": classify_lab(a["publisher"], a["source"], a["title"]),
+            "tier": a["tier"], "publishedAt": a["publishedAt"],
             "ageHours": round(hours_ago(a["publishedAt"]), 1),
             "fresh": hours_ago(a.get("firstSeenAt") or a["publishedAt"]) <= 24,
             "description": a.get("description", ""), "content": a.get("content", ""),
@@ -257,6 +258,7 @@ def main() -> int:
 
     counts = {"articles": len(out_articles), "tweets": len(out_tweets), "reddit": len(out_reddit), "threads": len(out_threads)}
     per_cat = {c: sum(1 for a in out_articles if a["category"] == c) for c in CATEGORIES}
+    per_lab = {lab: sum(1 for a in out_articles if a["lab"] == lab) for lab in LAB_SECTIONS}
     out = {
         "date": date,
         "as_of": as_of().isoformat(),
@@ -268,7 +270,7 @@ def main() -> int:
                     "reddit": source_status(reddit, "reddit"), "x": source_status(x, "x"),
                     "threads": source_status(threads, "threads")},
         "dropped": dropped,
-        "counts": {**counts, "articles_by_category": per_cat,
+        "counts": {**counts, "articles_by_category": per_cat, "articles_by_lab": per_lab,
                    "fresh_articles": sum(1 for a in out_articles if a["fresh"]),
                    "clusters": len({a["clusterId"] for a in out_articles})},
         "articles": out_articles,
@@ -278,7 +280,7 @@ def main() -> int:
     }
     save_json(rd / "candidates.json", out)
     write_brief(rd / "candidates_brief.md", out)
-    log(f"candidates: {counts} by_category={per_cat} dropped={dropped} → {rd / 'candidates.json'}")
+    log(f"candidates: {counts} by_category={per_cat} by_lab={per_lab} dropped={dropped} → {rd / 'candidates.json'}")
     return 0 if (out_articles or out_tweets) else 1
 
 
@@ -287,9 +289,12 @@ def write_brief(path: Path, c: dict) -> None:
     lines.append("Sources: " + ", ".join(f"{k}={v['status']}({v['count']})" for k, v in c["sources"].items()))
     lines.append(f"History checked: {len(c['history']['issues'])} issues. Dropped: {c['dropped']}")
     lines.append("")
-    for cat in CATEGORIES:
-        arts = [a for a in c["articles"] if a["category"] == cat]
-        lines.append(f"## {cat} ({len(arts)})")
+    lines.append("Lab articles (lab=…) may only go to their lab section or to highlights.")
+    lines.append("")
+    groups = [(lab, [a for a in c["articles"] if a.get("lab") == lab]) for lab in LAB_SECTIONS]
+    groups += [(cat, [a for a in c["articles"] if a["category"] == cat and not a.get("lab")]) for cat in CATEGORIES]
+    for name, arts in groups:
+        lines.append(f"## {name} ({len(arts)})")
         for a in arts:
             flags = []
             if a["clusterSize"] > 1:
@@ -301,6 +306,8 @@ def write_brief(path: Path, c: dict) -> None:
             elif not a["fresh"]:
                 flags.append(f"{a['ageHours']:.0f}h")
             extra = f" · HN {a['points']}pt/{a['numComments']}c" if "points" in a else ""
+            if a.get("lab"):
+                extra += f" · {a['category']}"
             lines.append(f"- `{a['id']}` [T{a['tier']} {a['source']}]{extra} {a['title']}"
                          + (f"  ({', '.join(flags)})" if flags else ""))
         lines.append("")

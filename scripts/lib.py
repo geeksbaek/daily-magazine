@@ -253,7 +253,38 @@ def short_id(prefix: str, key: str, n: int = 10) -> str:
 
 # --------------------------------------------------------------------------- history
 
-MAGAZINE_ARTICLE_SECTIONS = ("ai_ml", "dev_tools", "big_tech", "quick_bites")
+# --------------------------------------------------------------------------- AI labs
+# Each lab gets its own magazine section. An article belongs to a lab when the lab itself
+# published it (publisher/source), or else when its title names exactly one lab.
+# Articles naming several labs (e.g. "Anthropic and OpenAI SDKs ...") stay in the regular sections.
+LAB_SECTIONS = ("openai", "anthropic", "google_deepmind")
+LAB_RULES = {
+    "openai": {
+        "publishers": {"OpenAI"}, "sources": set(),
+        "title": re.compile(r"\bOpenAI\b|\bChatGPT\b|\bCodex\b|\bGPT-?\d|\bSora\b|\bSam Altman\b|오픈AI|챗GPT", re.I),
+    },
+    "anthropic": {
+        "publishers": {"Anthropic"}, "sources": set(),
+        "title": re.compile(r"\bAnthropic\b|\bClaude\b|앤트로픽|클로드", re.I),
+    },
+    "google_deepmind": {
+        "publishers": set(), "sources": {"Google DeepMind", "Google AI Blog", "Google Research"},
+        "title": re.compile(r"\bDeepMind\b|\bGemini\b|\bGemma\b|\bAlpha(?:Fold|Evolve|Proof|Genome|Go|Zero)\b|\bLyria\b"
+                            r"|\bVeo\b|\bImagen\b|\bGenie\b|\bNotebookLM\b|딥마인드|제미나이|제미니", re.I),
+    },
+}
+
+
+def classify_lab(publisher: str, source: str, title: str) -> str | None:
+    """The single AI lab an article is about, or None (no lab, or several labs named)."""
+    for lab, r in LAB_RULES.items():
+        if publisher in r["publishers"] or source in r["sources"]:
+            return lab
+    hits = [lab for lab, r in LAB_RULES.items() if r["title"].search(title or "")]
+    return hits[0] if len(hits) == 1 else None
+
+
+MAGAZINE_ARTICLE_SECTIONS = ("ai_ml", "dev_tools", "big_tech", "quick_bites") + LAB_SECTIONS
 MAGAZINE_ALL_SECTIONS = MAGAZINE_ARTICLE_SECTIONS + ("twitter_pulse", "threads_pulse", "reddit_pulse")
 
 

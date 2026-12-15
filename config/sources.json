@@ -138,6 +138,18 @@
       "min": 3,
       "max": 4
     },
+    "openai": {
+      "min": 0,
+      "max": 4
+    },
+    "anthropic": {
+      "min": 0,
+      "max": 4
+    },
+    "google_deepmind": {
+      "min": 0,
+      "max": 4
+    },
     "quick_bites": {
       "min": 4,
       "max": 6

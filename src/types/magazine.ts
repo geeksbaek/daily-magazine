@@ -1,5 +1,8 @@
 export type Tier = 1 | 2 | 3
 
+/** AI 연구소별 섹션 키 (sections.openai 등) */
+export type Lab = 'openai' | 'anthropic' | 'google_deepmind'
+
 export interface Article {
   id: string
   title: string
@@ -11,6 +14,7 @@ export interface Article {
   tier?: Tier // 1 = 1차 출처(공식 발표·원문), 2 = 전문 매체, 3 = 2차 보도
   hnUrl?: string // Hacker News 토론 링크
   category: string
+  lab?: Lab // 특정 AI 연구소 소식이면 그 연구소 (하이라이트에 실린 기사도 연구소 섹션에서 찾아갈 수 있게)
   publishedAt: string
   readTime?: number
   imageGradient?: number // 0-7, for deterministic placeholder gradient
@@ -89,6 +93,10 @@ export interface Magazine {
     ai_ml: Article[]
     dev_tools: Article[]
     big_tech: Article[]
+    /** 연구소별 섹션 — 2026-12-17 이전 호에는 없음 */
+    openai?: Article[]
+    anthropic?: Article[]
+    google_deepmind?: Article[]
     twitter_pulse: Tweet[]
     threads_pulse?: ThreadsPost[]
     reddit_pulse: RedditPost[]

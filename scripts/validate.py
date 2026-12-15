@@ -15,10 +15,10 @@ from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lib import (MARK_RE, dedupe_key, has_hangul, iter_magazine_items, load_config,  # noqa: E402
+from lib import (LAB_SECTIONS, MARK_RE, dedupe_key, has_hangul, iter_magazine_items, load_config,  # noqa: E402
                  load_history, load_json, parse_iso, run_dir, unmark)
 
-ARTICLE_SECTIONS = ("ai_ml", "dev_tools", "big_tech", "quick_bites")
+ARTICLE_SECTIONS = ("ai_ml", "dev_tools", "big_tech", "quick_bites") + LAB_SECTIONS
 SOCIAL_SECTIONS = ("twitter_pulse", "threads_pulse", "reddit_pulse")
 HTML_RE = re.compile(r"<[a-zA-Z/][^>]*>")
 
@@ -134,7 +134,15 @@ def main() -> int:
     for sec in ARTICLE_SECTIONS:
         for i, a in enumerate(sections[sec]):
             where = f"{sec}[{i}]"
-            check_article(a, where, c_articles, cands, errors, korean, unique, age_ok, seen_clusters, per_publisher, pub)
+            # a lab's own section may carry several posts from that lab: exempt from the publisher cap
+            check_article(a, where, c_articles, cands, errors, korean, unique, age_ok, seen_clusters,
+                          per_publisher if sec not in LAB_SECTIONS else {}, pub)
+            # lab articles live in their lab section (or highlights); lab sections hold only their lab
+            lab = (c_articles.get(a.get("id")) or {}).get("lab") if cands else a.get("lab")
+            if sec in LAB_SECTIONS and lab != sec:
+                errors.append(f"{where}: not a {sec} article (lab={lab!r}) — lab sections only take that lab's articles")
+            elif sec not in LAB_SECTIONS and lab:
+                errors.append(f"{where}: {lab} article — move it to sections.{lab} (or highlights)")
     for i, t in enumerate(sections["twitter_pulse"]):
         where = f"twitter_pulse[{i}]"
         unique(t, where)
@@ -199,7 +207,8 @@ def main() -> int:
     counts = {"highlights": len(mag["highlights"]), **{s: len(sections[s]) for s in ARTICLE_SECTIONS + SOCIAL_SECTIONS}}
     supply = {}
     if cands:
-        supply = {c: sum(1 for a in cands["articles"] if a["category"] == c) for c in ARTICLE_SECTIONS}
+        supply = {c: sum(1 for a in cands["articles"] if a["category"] == c and not a.get("lab")) for c in ARTICLE_SECTIONS}
+        supply.update({lab: sum(1 for a in cands["articles"] if a.get("lab") == lab) for lab in LAB_SECTIONS})
         supply["highlights"] = len(cands["articles"])
         supply["twitter_pulse"] = len(cands["tweets"])
         supply["reddit_pulse"] = len(cands["reddit"])

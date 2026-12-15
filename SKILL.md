@@ -35,13 +35,14 @@ cd /Users/jongyeol/GitHub/daily-magazine && bash scripts/collect_all.sh
 
 ## Step 2: 후보 읽고 선정
 
-1. `/tmp/daily-magazine/<날짜>/candidates_brief.md` 를 읽는다 (카테고리별 한 줄 목록. `cluster=`는 같은 스토리 묶음, `seenStory=`는 최근 호에 실린 스토리와 유사, `NNh`는 24시간이 지난 기사).
+1. `/tmp/daily-magazine/<날짜>/candidates_brief.md` 를 읽는다 (맨 앞에 연구소별 목록 `openai`·`anthropic`·`google_deepmind`, 그 뒤에 카테고리별 한 줄 목록. `cluster=`는 같은 스토리 묶음, `seenStory=`는 최근 호에 실린 스토리와 유사, `NNh`는 24시간이 지난 기사).
    `late:` 표시는 게시일은 이전이지만 방금 처음 공개된 글(소급 게시·날짜 없는 발표 페이지)이다. 신규 기사로 취급한다.
 2. 선정 후보의 상세는 `candidates.json`에서 해당 `id` 항목을 찾아 읽는다 (`content`/`description`, 트윗 `text`/`thread`/`quoted`, 레딧 `body`).
 
 ### 선정 규칙 (validate.py가 기계적으로 검사한다)
 
-- 섹션별 건수: highlights 4–5 · ai_ml 4–6 · dev_tools 3–5 · big_tech 3–4 · quick_bites 4–6 · twitter_pulse 5–8 · reddit_pulse 3–5 · threads_pulse 0–2. 후보가 부족하면 적게 싣는다(억지로 채우지 않는다).
+- 섹션별 건수: highlights 4–5 · openai 0–4 · anthropic 0–4 · google_deepmind 0–4 · ai_ml 4–6 · dev_tools 3–5 · big_tech 3–4 · quick_bites 4–6 · twitter_pulse 5–8 · reddit_pulse 3–5 · threads_pulse 0–2. 후보가 부족하면 적게 싣는다(억지로 채우지 않는다).
+- **연구소 섹션**: 후보에 `lab`(brief의 `## openai`·`## anthropic`·`## google_deepmind` 목록)이 붙은 기사는 **그 연구소 섹션 또는 highlights에만** 실을 수 있다. ai_ml·dev_tools·big_tech·quick_bites에 넣으면 검증에서 거부되고, 연구소 섹션에는 그 연구소 기사만 들어간다. `lab`은 스크립트가 정한다(연구소가 직접 낸 글, 또는 제목에 한 연구소만 나오는 글). 여러 연구소가 함께 나오는 기사는 `lab`이 없으므로 일반 섹션에 싣는다. 연구소 섹션 안에서는 같은 publisher 3건 상한을 적용하지 않는다. highlights에 실린 연구소 기사는 사이트의 연구소 섹션에 바로가기로 자동 표시되므로 섹션에 다시 넣지 않는다.
 - **모든 항목은 배타적**: 같은 기사가 highlights와 섹션에, 또는 두 섹션에 동시에 들어갈 수 없다. highlights에 넣은 기사는 섹션에서 뺀다.
 - **같은 스토리는 1건**: `cluster`가 같은 기사 중 1건만. 클러스터 표시가 없어도 내용이 같은 사건(예: 발표 원문 + 매체 보도)이면 1차 출처(T1) 1건만 싣는다.
 - `seenStory=` 표시 기사는 새로운 사실이 있는 실질적 후속 보도일 때만 싣는다.
@@ -53,7 +54,7 @@ cd /Users/jongyeol/GitHub/daily-magazine && bash scripts/collect_all.sh
 
 ### 선정 기사 본문 보강 (필수)
 
-선정한 highlights·ai_ml·dev_tools·big_tech 기사 중 `contentSource: description`(요약문만 있음)인 것은 본문을 다시 가져온다. 수집 단계의 본문 보강은 시간 제한이 있고, openai.com처럼 봇 차단이 있는 사이트는 실제 브라우저로만 열리기 때문이다.
+선정한 highlights·연구소 섹션·ai_ml·dev_tools·big_tech 기사 중 `contentSource: description`(요약문만 있음)인 것은 본문을 다시 가져온다. 수집 단계의 본문 보강은 시간 제한이 있고, openai.com처럼 봇 차단이 있는 사이트는 실제 브라우저로만 열리기 때문이다.
 
 ```bash
 cd /Users/jongyeol/GitHub/daily-magazine && python3 scripts/enrich.py <id> <id> ...
@@ -71,6 +72,9 @@ cd /Users/jongyeol/GitHub/daily-magazine && python3 scripts/enrich.py <id> <id> 
   "cover": {"mainHeadline": "…", "mainExcerpt": "…(2–3문장)", "headlines": ["…", "…", "…"]},
   "highlights": [{"id": "rss_xxxxxxxxxx", "title": "…", "excerpt": "…", "body": "…"}],
   "sections": {
+    "openai":          [{"id": "…", "title": "…", "excerpt": "…", "body": "…"}],
+    "anthropic":       [{"id": "…", "title": "…", "excerpt": "…", "body": "…"}],
+    "google_deepmind": [{"id": "…", "title": "…", "excerpt": "…", "body": "…"}],
     "ai_ml":      [{"id": "…", "title": "…", "excerpt": "…", "body": "…"}],
     "dev_tools":  [{"id": "…", "title": "…", "excerpt": "…", "body": "…"}],
     "big_tech":   [{"id": "…", "title": "…", "excerpt": "…", "body": "…"}],
@@ -87,7 +91,7 @@ cd /Users/jongyeol/GitHub/daily-magazine && python3 scripts/enrich.py <id> <id> 
 - **모든 텍스트는 한국어.** 제목·요약·본문·트윗 content·context·레딧 title·summary 전부. 영어 원문 그대로 저장 금지 (고유명사·제품명은 원문 유지 가능).
 - `title`: 한국어 헤드라인 (원문 직역이 아니라 핵심이 드러나는 제목).
 - `excerpt`: 2–3문장 요약(훅). 여기서 한 말은 body에서 반복하지 않는다.
-- `body`: **원문을 읽지 않아도 내용을 온전히 이해할 수 있는 장문 요약.** 후보의 `contentSource`가 `jina`/`direct`/`feed`(본문 확보)인 highlights·ai_ml·dev_tools·big_tech 기사에는 **필수**, quick_bites와 `contentSource: description`(요약문만 있음)인 기사에는 **생략**(넣으면 assemble이 거부).
+- `body`: **원문을 읽지 않아도 내용을 온전히 이해할 수 있는 장문 요약.** 후보의 `contentSource`가 `jina`/`direct`/`feed`(본문 확보)인 highlights·연구소 섹션·ai_ml·dev_tools·big_tech 기사에는 **필수**, quick_bites와 `contentSource: description`(요약문만 있음)인 기사에는 **생략**(넣으면 assemble이 거부).
   - 분량: 600–1200자, 3–5문단. 문단은 빈 줄(`\n\n`)로 구분.
   - 구성: ① 무슨 일이 있었나(구체 수치·이름·날짜) ② 어떻게 동작하나/무엇이 바뀌나(기술·제품 세부) ③ 배경과 맥락(왜 지금, 경쟁·선행 사례) ④ 의미와 한계(독자에게 주는 시사점, 원문이 밝힌 제약·미공개 사항).
   - excerpt의 문장을 그대로 또는 살짝 바꿔 반복하면 안 된다. validate.py가 excerpt와의 중복률·길이 비율을 검사해 거부한다.

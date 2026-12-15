@@ -6,6 +6,8 @@ import MagazineNav, { Wordmark, type SectionLink } from './components/MagazineNa
 import Cover from './components/Cover'
 import Highlights from './components/Highlights'
 import NewsSection from './components/NewsSection'
+import LabSection from './components/LabSection'
+import { LABS, labCount } from './utils/labs'
 import TwitterPulse from './components/TwitterPulse'
 import ThreadsPulse from './components/ThreadsPulse'
 import RedditPulse from './components/RedditPulse'
@@ -25,6 +27,7 @@ function sectionLinks(m: Magazine): SectionLink[] {
   const s = m.sections
   const all: SectionLink[] = [
     { id: 'highlights', label: '주요 기사', count: m.highlights?.length ?? 0 },
+    ...LABS.map(l => ({ id: l.id, label: l.label, count: labCount(m, l.key) })),
     { id: 'ai-ml', label: 'AI', count: s.ai_ml?.length ?? 0 },
     { id: 'dev-tools', label: '개발 도구', count: s.dev_tools?.length ?? 0 },
     { id: 'big-tech', label: '빅테크', count: s.big_tech?.length ?? 0 },
@@ -165,6 +168,7 @@ export default function App() {
             />
             {magazine.podcast && <PodcastPlayer podcast={magazine.podcast} issueNumber={magazine.issueNumber} />}
             <Highlights articles={magazine.highlights} />
+            {LABS.map(l => <LabSection key={l.key} magazine={magazine} lab={l} onJump={scrollToId} />)}
             <NewsSection id="ai-ml" title="AI와 머신러닝" subtitle="AI and machine learning" articles={s.ai_ml} />
             <NewsSection id="dev-tools" title="개발 도구" subtitle="Developer tools" articles={s.dev_tools} />
             <NewsSection id="big-tech" title="빅테크" subtitle="Big tech" articles={s.big_tech} />
