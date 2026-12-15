@@ -60,6 +60,8 @@ def main() -> int:
     if not (isinstance(cover.get("headlines"), list) and len(cover["headlines"]) == 3 and all(has_hangul(h) for h in cover["headlines"])):
         errors.append("cover.headlines must be 3 Korean strings")
     sections = mag.get("sections") or {}
+    for lab in LAB_SECTIONS:  # issues before the lab sections existed (≤ 2026-12-16) have none
+        sections.setdefault(lab, [])
     if "community_pulse" in sections:
         errors.append("sections.community_pulse must not exist")
     for sec in ARTICLE_SECTIONS + SOCIAL_SECTIONS:
