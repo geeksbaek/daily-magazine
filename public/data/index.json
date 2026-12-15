@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-16",
+      "issueNumber": 246,
+      "mainHeadline": "OpenAI ‘Skydive’, 화면을 영상으로 보며 Mac을 실시간 조작한다",
+      "headlines": [
+        "iOS 15~27.3을 관통하는 샌드박스 탈출 제로데이 ‘hotd0g’ 공개",
+        "Anthropic·OpenAI·Meta, AI로 운영된 러시아군 기만 모집 조직 공동 적발",
+        "구글 Lyria 4, 곡 설계도를 먼저 그리고 구간·악기 단위로 고친다"
+      ]
+    },
+    {
       "date": "2026-12-15",
       "issueNumber": 245,
       "mainHeadline": "OpenAI 'Skydive' 공개, ChatGPT가 맥 화면을 실시간으로 보며 말로 조작한다",
