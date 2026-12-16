@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-17",
+      "issueNumber": 247,
+      "mainHeadline": "구글, 사이버 방어 전용 모델 Gemini Titanium 공개…승인된 방어자에게만 연다",
+      "headlines": [
+        "구글, 보면서 듣고 말하는 전이중 음성 모델 Gemini Live Duplex 1 공개",
+        "Claude 계정으로 Supabase 가입·로그인…'Claude로 로그인' 베타",
+        "Anthropic·Arm, AI 에이전트용 하드웨어 표준 MHS 확대…오픈소스화 준비"
+      ]
+    },
+    {
       "date": "2026-12-16",
       "issueNumber": 246,
       "mainHeadline": "OpenAI ‘Skydive’, 화면을 영상으로 보며 Mac을 실시간 조작한다",
