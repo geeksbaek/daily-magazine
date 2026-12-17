@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-18",
+      "issueNumber": 248,
+      "mainHeadline": "Anthropic, Claude가 찾은 생물학 '추측' 수백 건 공개하고 최대 1억 달러 지원",
+      "headlines": [
+        "GPT-6.3 Astra, 파쇄한 서류를 20분 만에 복원하며 프라이버시 논란",
+        "Mistral, 오픈 웨이트 Nano·Flash 5 공개하며 중국 모델에 도전장",
+        "러트닉 상무장관 '중국으로 밀반출된 GPU는 원격으로 먹통 만들겠다'"
+      ]
+    },
+    {
       "date": "2026-12-17",
       "issueNumber": 247,
       "mainHeadline": "구글, 사이버 방어 전용 모델 Gemini Titanium 공개…승인된 방어자에게만 연다",
