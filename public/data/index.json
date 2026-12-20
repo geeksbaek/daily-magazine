@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-21",
+      "issueNumber": 249,
+      "mainHeadline": "OpenAI GPT-Live-1.2, 보고 듣고 말하는 음성 AI를 ChatGPT와 API에 풀었다",
+      "headlines": [
+        "NSA 포스트 양자 암호 권고에 Go가 TLS·모듈 서명 기본값을 바꿨다",
+        "Bun 1.5의 AOT 컴파일, Claude Code 메모리·CPU를 40% 줄였다",
+        "Anthropic FlashProve, ‘약속한 모델로 답했다’는 증명을 30배 빠르게"
+      ]
+    },
+    {
       "date": "2026-12-18",
       "issueNumber": 248,
       "mainHeadline": "Anthropic, Claude가 찾은 생물학 '추측' 수백 건 공개하고 최대 1억 달러 지원",
