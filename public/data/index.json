@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-22",
+      "issueNumber": 250,
+      "mainHeadline": "Anthropic, Claude Opus 5.6·Sonnet 5.6 공개… 가격 그대로 코딩·시각 작업 대폭 강화",
+      "headlines": [
+        "OpenAI, 미공개 모델 GPT-Ada를 선별 공개하는 Voyager 출범",
+        "OpenAI 보안 특화 GPT-6.2 Cyber, 바이너리만으로 취약점 찾아 패치",
+        "Anthropic, Claude 헌법 v2로 멀티에이전트 협업 규범 신설"
+      ]
+    },
+    {
       "date": "2026-12-21",
       "issueNumber": 249,
       "mainHeadline": "OpenAI GPT-Live-1.2, 보고 듣고 말하는 음성 AI를 ChatGPT와 API에 풀었다",
