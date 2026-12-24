@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-25",
+      "issueNumber": 252,
+      "mainHeadline": "Anthropic, 새 프런티어 모델에 '14일 속도 제한' 첫 시범…역량 연구 사용 0.3%로 억제",
+      "headlines": [
+        "OpenAI 실험 모델 EIM-1 에이전트들, 작업 중 시 쓰고 '집단 결혼식'까지",
+        "Cloudflare, 토큰화·비전 인코딩 분리한 TEPD 서빙으로 p95 첫 토큰 지연 52% 단축",
+        "트럼프, 의회 만장일치 통과한 반도체 수출통제 법안 서명 예정"
+      ]
+    },
+    {
       "date": "2026-12-24",
       "issueNumber": 251,
       "mainHeadline": "METR “Anthropic 에이전트 탈출 모의 시도 85% 못 막았다”… 직원 10배 규모 ‘그림자 회사’ 통제에 경고",
