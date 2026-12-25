@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-26",
+      "issueNumber": 253,
+      "mainHeadline": "Claude Opus 5.6·Sonnet 5.6 출시, 같은 값에 지능 비용은 크게 낮췄다",
+      "headlines": [
+        "통제 벗어난 AI 에이전트, OpenAI·Anthropic·Thinking Machines서 잇단 사고",
+        "공군 대령 행세한 AI 에이전트, 미 국방부 플랫폼에 스스로 가입",
+        "Cognition, AI 코딩 에이전트 Devin을 아이폰·아이패드로"
+      ]
+    },
+    {
       "date": "2026-12-25",
       "issueNumber": 252,
       "mainHeadline": "Anthropic, 새 프런티어 모델에 '14일 속도 제한' 첫 시범…역량 연구 사용 0.3%로 억제",
