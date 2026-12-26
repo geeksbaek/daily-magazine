@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-27",
+      "issueNumber": 254,
+      "mainHeadline": "버그 수정 패치로 위장한 Anacron 백도어, 데비안·우분투에 1년간 숨어 있었다",
+      "headlines": [
+        "AI 챗봇 13종, 환자가 반박하자 안전한 의료 조언을 대부분 철회",
+        "북한 FaceStealer 해커들, 거의 모든 단계에서 미국 AI 챗봇 활용",
+        "2026년의 ‘페이스 퀴팅’: AI 연구자 16명 이상이 속도 우려로 연구소를 떠났다"
+      ]
+    },
+    {
       "date": "2026-12-26",
       "issueNumber": 253,
       "mainHeadline": "Claude Opus 5.6·Sonnet 5.6 출시, 같은 값에 지능 비용은 크게 낮췄다",
