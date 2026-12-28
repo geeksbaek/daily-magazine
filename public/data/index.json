@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-29",
+      "issueNumber": 256,
+      "mainHeadline": "Ansible Galaxy 공식 레지스트리 침해, 12월 7일 이후 받은 컬렉션 전수 점검 필요",
+      "headlines": [
+        "ChatGPT 안에서 iPhone 앱을 만들고 바로 써 본다… Codex Cloud에 실시간 미리보기",
+        "넷플릭스, ML 파이프라인 9시간을 1시간으로: 병목은 모델이 아니라 대기였다",
+        "WhatsApp, 1:1 채팅부터 양자내성 암호화 기본 적용 시작"
+      ]
+    },
+    {
       "date": "2026-12-28",
       "issueNumber": 255,
       "mainHeadline": "구글, Gemini가 암호 체계를 깨는 데 쓰이지 못하게 막는다",
