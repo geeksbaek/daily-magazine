@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-30",
+      "issueNumber": 257,
+      "mainHeadline": "구글 Gemini 4 코드 탈취, 선도 AI 기업 첫 공개 사례",
+      "headlines": [
+        "Umber Finch 논란에 번진 #DeClaude, 주가 최고·민심 최저의 Anthropic",
+        "AWS, OpenAI Codex 에이전트 루프를 Bedrock 관리형 서비스로",
+        "AWS, Vera Rubin GPU 용량을 기업 약정 할인에서 제외"
+      ]
+    },
+    {
       "date": "2026-12-29",
       "issueNumber": 256,
       "mainHeadline": "Ansible Galaxy 공식 레지스트리 침해, 12월 7일 이후 받은 컬렉션 전수 점검 필요",
