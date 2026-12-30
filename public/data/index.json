@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "date": "2026-12-31",
+      "issueNumber": 258,
+      "mainHeadline": "구글, 크리스마스 연휴에 Gemini 4 모델 코드 탈취당해",
+      "headlines": [
+        "“SpaceX, 1년 넘게 Claude로 Grok 학습”… Anthropic 접근 차단 파문",
+        "MariaDB, AI 코드 기여 환영하되 “책임은 사람이 진다”",
+        "Lambda “CPO 스위치로 전력·복잡도·지연 모두 줄었다”"
+      ]
+    },
+    {
       "date": "2026-12-30",
       "issueNumber": 257,
       "mainHeadline": "구글 Gemini 4 코드 탈취, 선도 AI 기업 첫 공개 사례",
